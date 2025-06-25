@@ -10,6 +10,51 @@ For this learning process we are using MySQL as its one of the populair database
 
 We are learning how to write code to create database, and tables, input and retrieve information and then write queries to get information out of a database. We are also seeing how to design database schemes. (a whole system, different tables and relations.) Basically everything you need to get started, database and schema design.
 
+
+
+***Table of contents***
+- [[#What can we do with databases?|What can we do with databases?]]
+- [[#How to create a database on a computer?|How to create a database on a computer?]]
+- [[#Two types of Databases|Two types of Databases]]
+	- [[#Two types of Databases#Relational Databases (SQL)|Relational Databases (SQL)]]
+	- [[#Two types of Databases#Non-Relational Databases (NoSQL)|Non-Relational Databases (NoSQL)]]
+	- [[#Two types of Databases#Relational Databases Example|Relational Databases Example]]
+		- [[#Relational Databases Example#Basically...|Basically...]]
+	- [[#Two types of Databases#Non-Relational Database Example (noSQL / not just SQL)|Non-Relational Database Example (noSQL / not just SQL)]]
+		- [[#Non-Relational Database Example (noSQL / not just SQL)#Basically...|Basically...]]
+- [[#Database Queries.|Database Queries.]]
+- [[#Structured Query Language (SQL)|Structured Query Language (SQL)]]
+	- [[#Structured Query Language (SQL)#SQL as a hybrid Language|SQL as a hybrid Language]]
+- [[#Queries|Queries]]
+- [[#Creating tables|Creating tables]]
+	- [[#Creating tables#Data types allowed in tables|Data types allowed in tables]]
+- [[#Create and connect to a Database|Create and connect to a Database]]
+- [[#Create a table in your Database|Create a table in your Database]]
+			- [[#Basically...#Add a extra column on the fly? No worries:|Add a extra column on the fly? No worries:]]
+- [[#Insert Information In Your Database|Insert Information In Your Database]]
+- [[#Constraints|Constraints]]
+		- [[#Data types allowed in tables#NOT NULL|NOT NULL]]
+		- [[#Data types allowed in tables#UNIQUE|UNIQUE]]
+		- [[#Data types allowed in tables#DEFAULT|DEFAULT]]
+		- [[#Data types allowed in tables#AUTO_INCREMENT|AUTO_INCREMENT]]
+		- [[#Data types allowed in tables#DISTINCT|DISTINCT]]
+- [[#Comparing Operators.|Comparing Operators.]]
+- [[#IMPORTANT!|IMPORTANT!]]
+- [[#Update & Delete data|Update & Delete data]]
+- [[#Union|Union]]
+- [[#Joins|Joins]]
+		- [[#Data types allowed in tables#Inner Join|Inner Join]]
+		- [[#Data types allowed in tables#Left Join|Left Join]]
+		- [[#Data types allowed in tables#Right Join|Right Join]]
+- [[#Nested Queries|Nested Queries]]
+- [[#On Delete|On Delete]]
+	- [[#On Delete#ON DELETE SET NULL|ON DELETE SET NULL]]
+	- [[#On Delete#ON DELETE CASCADE|ON DELETE CASCADE]]
+		- [[#ON DELETE CASCADE#Concluded...|Concluded...]]
+- [[#Triggers|Triggers]]
+
+
+
 # What is a database?
 What is a database in general, how is it used, why it used and what different database types exist?
 
@@ -390,14 +435,98 @@ AND, // and
 OR, // or
 ```
 
+
+## Update & Delete data
+You can update data by using this statement: ***UPDATE***
+It works like this in practice:
+```SQL
+/* update data for specific values */
+UPDATE booking
+SET paymentMethod = 'creditcard'
+WHERE paymentMethod = 'klarna'; /* take as example klarna gets discontinued.. */
+```
+This piece of code updates the booking table to replace all items with a creditcard where for example Klarna was used before.
+
+```SQL
+UPDATE booking
+SET id = 100, paymentId = 100 /* DO NOT use this if you used AUTO_INCREMENT. If your database crashes, goodluck. */
+WHERE id = 1 OR guestName = 'TEST123';
+```
+You can also combine them to add extra layers by adding a WHERE ... AND/OR..
+
+And if you really, really just want to update everything in a table. Well, do so by doing this:
+```SQL
+UPDATE booking
+SET paymentStatus = 'Still unpaid';
+```
+
+
+
+You can delete data by using this statement: ***DELETE***
+```SQL
+DELETE FROM booking
+WHERE paymentId = 100 AND guestName = 'TEST123'; /* EXAMPLE: PaymentId 100 was a fraud.*/ 
+```
+
+## More complex queries
+```SQL
+SELECT * FROM booking
+WHERE rating >= 0.80 AND paymentStatus = 'Still unpaid'; /* Print the happy customers who didn't pay */
+```
+You can use other operators to significatly marshmellow your queries.
+
+```SQL
+SELECT booking.id, booking.guestName, booking.paymentId, booking.paymentMethod, booking.paymentStatus
+FROM booking
+ORDER BY booking.id, paymentMethod ASC --DESC
+LIMIT 2;
+```
+You can limit the amount of results you would get, and also be able to order by a value, ascending or descending
+
+Here is a example of a quite complex query.
+```SQL
+-- Filter bookings with more than 6 guests, give their ID and see if they haven't paid yet. Also only the first one.
+-- Filter out Micheal Jackson. (RIP GOAT)
+SELECT booking.id, booking.guestName, booking.guests, booking.paymentStatus
+FROM booking
+WHERE booking.guests >= 6 
+	AND booking.paymentStatus = 'Still unpaid' 
+    AND booking.guestName <> 'Micheal Jackson' 
+    AND booking.paymentMethod IN ('offered_twitter', 'cash')
+ORDER BY booking.id
+LIMIT 1;
+```
+What this says, is to find for a user who has more than 6 bookings, who didn't paid, is named micheal jackson, and paid by offering twitter or cash.
 ## IMPORTANT!
 From this part on, the CompanyDatabase examples will be used. They will be linked ***HERE (FIXME).*** If you want to work with this documentation, replicate the schema's by using the following SQL file.
-## Update & Delete data
-
 ## Union
 UNION combines the data from two SELECT statements
 Rules: Same number of columns in both statement, similair datatype.
-
+```SQL
+SELECT client_name, branch_id
+FROM client
+UNION
+SELECT supplier_name, branch_id
+FROM branch_supplier;
+```
+The only thing what this does, is queries the client_name and branch_id from the client table, and queries the supplier_name and branch_id, and squeezes them in one by saying UNION.
+```SQL
+| client_name | branch_id |  
++---------------------+-----------+  
+| Dunmore Highschool | NULL |  
+| Lackawana Country | NULL |  
+| FedEx | 3 |  
+| John Daly Law, LLC | 3 |  
+| Scranton Whitepages | NULL |  
+| Times Newspaper | 3 |  
+| FedEx | NULL |  
+| Hammer Mill | 3 |  
+| Patriot Paper | 3 |  
+| Stamford Lables | 3 |  
+| Uni-ball | 3 |  
++---------------------+-----------+
+```
+This would be your response.
 ## Joins
 ![[Pasted image 20250625105357.png]]
 #### Inner Join
@@ -426,7 +555,32 @@ ON employee.emp_id = branch.mgr_id
 
 ## Nested Queries
 A nested query is a query where you use multiple select statements
-
+Lets take this with a example. Say you want to the ***Names*** of the employees who sold over **30.000*** to a single client right? How would you do that? 
+You can nest queries with each other this way to achieve this.
+```SQL
+SELECT employee.first_name, employee.last_name
+FROM employee
+WHERE employee.emp_id IN (
+	SELECT works_with.emp_id 
+	FROM works_with
+	WHERE works_with.total_sales > 30000
+);
+```
+The IN tells it to fist run a query to find a employee id which made more then 30.000 sales, and than you do a query based on the query.
+Here is one more example.
+```SQL
+-- Find all clients who are handled by the branch
+-- that Micheal Scott manages
+-- Assume you know Micheal's ID
+SELECT client.client_name
+FROM client
+WHERE client.branch_id = (
+	SELECT branch.branch_id
+	FROM branch
+	WHERE branch.mgr_id = 102
+    LIMIT 1
+);
+```
 
 ## On Delete
 If you were to delete a employee from a table, who has a foreign key defined. In the Database example, if we were to delete employee 102, which is a supervisor (refer to the Branch table which explains that emp_id 102 is a manager), what will happen with the manager id?
@@ -568,4 +722,503 @@ VALUES(109, 'Oscar', 'Martinez', '1968-02-19', 'M', 69000, 106, 3);
 And, after choosing one of the triggers, or multiple, print the table out and see if your triggers worked.
 `SELECT * FROM trigger_test`
 
+See the result in working? Now you can drop it, and get rid of them, and continue with the next one.
+```SQL
+DROP TRIGGER my_trigger;
+```
 
+# SQL Queries, copy paste
+## Starter Query File
+```SQL
+/* CONNECT TO A DB */
+SHOW databases;
+USE test;
+
+/*CREATING A TABLE*/
+DROP TABLE booking;
+
+CREATE TABLE booking (
+    id INT AUTO_INCREMENT, /* CONSTRAINT */
+    guests INT,
+    rate INT,
+    guestName VARCHAR(25),
+    userId INT UNIQUE, /* CONSTRAINT */
+    guestId INT UNIQUE, /* CONSTRAINT */
+    rating DECIMAL(2,2),
+	paymentId INT UNIQUE, /* CONSTRAINT */
+    paymentMethod VARCHAR(16),
+    paymentStatus VARCHAR(12) DEFAULT 'Not paid',
+    PRIMARY KEY (id) /* a primary key is NOT NULL and UNIQUE by default */
+);
+
+DESCRIBE booking;
+
+/* ADD COLUMN ON THE FLY */
+ALTER TABLE booking ADD test DECIMAL(3,2);
+
+ALTER TABLE booking DROP COLUMN test;
+
+/*INSERT DATA*/
+INSERT INTO booking(guestName, paymentId) VALUES('TEST123', 13123123);
+INSERT INTO booking(guestName, paymentId) VALUES('TESTT', 111112222);
+INSERT INTO booking (
+	id, guests, rate, guestName, userId, guestId, rating, paymentId, paymentMethod
+    ) VALUES (
+	1241242124,
+    2,
+    500,
+    'Raman',
+    1231234,
+    123123,
+	0.85,
+    11223344,
+    'ideal'
+);
+INSERT INTO booking (
+	id, guests, rate, guestName, userId, guestId, rating, paymentId, paymentMethod
+    ) VALUES (
+	918124151,
+    3,
+    320,
+    'Mike Tyson',
+    1234566,
+    12341251,
+	0.70,
+    1155332,
+    'creditcard'
+);
+
+INSERT INTO booking (
+	id, guests, rate, guestName, userId, guestId, rating, paymentId, paymentMethod
+    ) VALUES (
+	1234567890,
+    6,
+    420,
+    'Micheal Jackson',
+    144144144,
+    122122122,
+    0.57,
+    11251251,
+    'klarna'
+);
+INSERT INTO booking (
+	id, guests, rate, guestName, userId, guestId, rating, paymentId, paymentMethod
+    ) VALUES (
+	12541254,
+    6,
+    420,
+    'Kendrick Lamar',
+    11246,
+    182636,
+    0.90,
+    153247616,
+    'cash'
+);
+INSERT INTO booking (
+	id, guests, rate, guestName, userId, guestId, rating, paymentId, paymentMethod
+    ) VALUES (
+	935426,
+    2,
+	4680,
+    'Bill Gates',
+    64823,
+    1264647,
+    0.95,
+    3162481,
+    'bitcoin'
+);
+INSERT INTO booking (
+	id, guests, rate, guestName, userId, guestId, rating, paymentId, paymentMethod
+    ) VALUES (
+	15125125,
+    12,
+	198512,
+    'Elon Musk',
+    12512634,
+    27347234,
+    0.20,
+    000000000,
+    'offered_twitter'
+);
+
+/* update data for specific values */
+UPDATE booking
+SET paymentMethod = 'creditcard'
+WHERE paymentMethod = 'klarna'; /* take as example klarna gets discontinued.. */
+
+UPDATE booking
+SET id = 100, paymentId = 100 /* DO NOT use this if you used AUTO_INCREMENT. If your database crashes, goodluck. */
+WHERE id = 1 OR guestName = 'TEST123';
+
+UPDATE booking
+SET paymentStatus = 'Still unpaid';
+
+/* DELETE DATA */
+
+DELETE FROM booking
+WHERE paymentId = 100 AND guestName = 'TEST123'; /* EXAMPLE: PaymentId 100 was a fraud.*/ 
+
+/* PRINT DATA */
+SELECT * FROM booking;
+
+/* BASIC QUERIES */
+
+SELECT * FROM booking
+WHERE rating >= 0.80 AND paymentStatus = 'Still unpaid'; /* Print the happy customers who didn't pay */
+	
+SELECT booking.id, booking.guestName, booking.paymentId, booking.paymentMethod, booking.paymentStatus
+FROM booking
+ORDER BY booking.id, paymentMethod ASC
+LIMIT 2;
+
+-- Filter bookings with more than 6 guests, give their ID and see if they haven't paid yet. Also only the first one.
+-- Filter out Micheal Jackson. (RIP GOAT)
+SELECT booking.id, booking.guestName, booking.guests, booking.paymentStatus
+FROM booking
+WHERE booking.guests >= 6 
+	AND booking.paymentStatus = 'Still unpaid' 
+    AND booking.guestName <> 'Micheal Jackson' 
+    AND booking.paymentMethod IN ('offered_twitter', 'cash')
+ORDER BY booking.id
+LIMIT 1;
+
+```
+## Company Example
+First create the company structure, and assign data to it. Then you can run queries as much as you like. You only have to run the structure and populating process once.
+### Create Company Structure
+```SQL
+/* ensure test database is empty before starting */
+-- DROP DATABASE companydatabase;
+-- CREATE DATABASE companydatabase;
+-- USE companydatabase;
+CREATE TABLE employee (
+emp_id INT PRIMARY KEY,
+first_name VARCHAR(40),
+last_name VARCHAR(40),
+birth_day DATE,
+sex VARCHAR(1),
+salary INT,
+super_id INT,
+branch_id INT
+);
+
+CREATE TABLE branch (
+branch_id INT PRIMARY KEY,
+branch_name VARCHAR(40),
+mgr_id INT,
+mgr_start_date DATE,
+FOREIGN KEY(mgr_id) REFERENCES employee(emp_id) ON DELETE SET NULL
+);
+
+ALTER TABLE employee
+ADD FOREIGN KEY(branch_id)
+REFERENCES branch(branch_id)
+ON DELETE SET NULL;
+
+ALTER TABLE employee
+ADD FOREIGN KEY(super_id)
+REFERENCES employee(emp_id)
+ON DELETE SET NULL;
+
+CREATE TABLE client (
+client_id INT PRIMARY KEY,
+client_name VARCHAR(40),
+branch_id INT,
+FOREIGN KEY(branch_id) REFERENCES branch(branch_id) ON DELETE SET NULL
+);
+
+CREATE TABLE works_with (
+  emp_id INT,
+  client_id INT,
+  total_sales INT,
+  PRIMARY KEY(emp_id, client_id),
+  FOREIGN KEY(emp_id) REFERENCES employee(emp_id) ON DELETE CASCADE,
+  FOREIGN KEY(client_id) REFERENCES client(client_id) ON DELETE CASCADE
+);
+
+CREATE TABLE branch_supplier (
+branch_id INT,
+supplier_name VARCHAR(40),
+supply_type VARCHAR(40),
+PRIMARY KEY(branch_id, supplier_name),
+FOREIGN KEY(branch_id) REFERENCES branch(branch_id) ON DELETE CASCADE
+);
+```
+
+### Populate Company Database
+```SQL
+USE companydatabase;
+-- Corporate
+INSERT INTO employee VALUES(100, 'David', 'Wallace', '1967-11-17', 'M', 250000, NULL, NULL);
+
+INSERT INTO branch VALUES(1, 'Corporate', 100, '2006-02-09');
+
+UPDATE employee
+SET branch_id = 1
+WHERE emp_id = 100;
+
+INSERT INTO employee VALUES(101, 'Jan', 'Levinson', '1961-05-11', 'F', 110000, 100, 1);
+
+-- Scranton
+INSERT INTO employee VALUES(102, 'Michael', 'Scott', '1964-03-15', 'M', 75000, 100, NULL);
+
+INSERT INTO branch VALUES(2, 'Scranton', 102, '1992-04-06');
+
+UPDATE employee
+SET branch_id = 2
+WHERE emp_id = 102;
+
+INSERT INTO employee VALUES(103, 'Angela', 'Martin', '1971-06-25', 'F', 63000, 102, 2);
+INSERT INTO employee VALUES(104, 'Kelly', 'Kapoor', '1980-02-05', 'F', 55000, 102, 2);
+ 
+-- Stamford
+INSERT INTO employee VALUES(106, 'Josh', 'Porter', '1969-09-05', 'M', 78000, 100, NULL);
+
+INSERT INTO branch VALUES(3, 'Stamford', 106, '1998-02-13');
+
+UPDATE employee
+SET branch_id = 3
+WHERE emp_id = 106;
+
+INSERT INTO employee VALUES(107, 'Andy', 'Bernard', '1973-07-22', 'M', 65000, 106, 3);
+INSERT INTO employee VALUES(108, 'Jim', 'Halpert', '1978-10-01', 'M', 71000, 106, 3);
+
+
+-- BRANCH SUPPLIER
+INSERT INTO branch_supplier VALUES(2, 'Hammer Mill', 'Paper');
+INSERT INTO branch_supplier VALUES(2, 'Uni-ball', 'Writing Utensils');
+INSERT INTO branch_supplier VALUES(3, 'Patriot Paper', 'Paper');
+INSERT INTO branch_supplier VALUES(2, 'J.T. Forms & Labels', 'Custom Forms');
+INSERT INTO branch_supplier VALUES(3, 'Uni-ball', 'Writing Utensils');
+INSERT INTO branch_supplier VALUES(3, 'Hammer Mill', 'Paper');
+INSERT INTO branch_supplier VALUES(3, 'Stamford Lables', 'Custom Forms');
+
+-- CLIENT
+INSERT INTO client VALUES(400, 'Dunmore Highschool', 2);
+INSERT INTO client VALUES(401, 'Lackawana Country', 2);
+INSERT INTO client VALUES(402, 'FedEx', 3);
+INSERT INTO client VALUES(403, 'John Daly Law, LLC', 3);
+INSERT INTO client VALUES(404, 'Scranton Whitepages', 2);
+INSERT INTO client VALUES(405, 'Times Newspaper', 3);
+INSERT INTO client VALUES(406, 'FedEx', 2);
+
+-- WORKS_WITH
+INSERT INTO works_with VALUES(105, 400, 55000);
+INSERT INTO works_with VALUES(102, 401, 267000);
+INSERT INTO works_with VALUES(108, 402, 22500);
+INSERT INTO works_with VALUES(107, 403, 5000);
+INSERT INTO works_with VALUES(108, 403, 12000);
+INSERT INTO works_with VALUES(105, 404, 33000);
+INSERT INTO works_with VALUES(107, 405, 26000);
+INSERT INTO works_with VALUES(102, 406, 15000);
+INSERT INTO works_with VALUES(105, 406, 130000);
+```
+### Query Company Database
+```SQL
+USE companydatabase;
+
+/* Display All Tables */
+SELECT * FROM companydatabase.branch;
+SELECT * FROM companydatabase.branch_supplier;
+SELECT * FROM companydatabase.client;
+SELECT * FROM companydatabase.employee;
+SELECT * FROM companydatabase.works_with;
+ 
+ /* Basic SQL queries Tasks */
+ 
+ -- Find all employees
+ SELECT * 
+ FROM companydatabase.employee;
+
+-- Find all clients
+SELECT * FROM companydatabase.client;
+
+-- Find all employees ordered by salary
+SELECT * 
+FROM employee
+ORDER BY salary DESC;
+
+-- Find all employees ordered by sex then name
+SELECT * 
+FROM employee
+ORDER BY sex, first_name, last_name;
+
+-- Find the first 5 employees in the table
+SELECT * 
+FROM employee
+ORDER BY emp_id
+LIMIT 5;
+
+-- Find the first and last names of all employees
+SELECT first_name AS forename, last_name AS surname /* AS tells sql to name it something else for your result*/
+FROM employee;
+
+-- Find out all the different branch id's
+SELECT DISTINCT branch_id
+from employee;
+
+-- Find the number of employees
+SELECT COUNT(emp_id)
+from employee;
+
+-- Find the number of female employees born after 1970
+SELECT COUNT(emp_id)
+FROM employee
+WHERE birth_day > '1971-01-01'
+AND sex = 'F';
+
+-- Find the average of all employee's salaries
+SELECT AVG(salary)
+FROM employee
+WHERE sex = 'M';
+
+-- Find the sum of all employee's salaries
+SELECT SUM(salary)
+from employee;
+
+-- Find out how many males and females there are
+SELECT COUNT(sex), sex
+FROM employee
+GROUP BY sex;
+
+-- Find the total sales of each salesman
+SELECT SUM(total_sales), emp_id as employeeID
+FROM works_with
+GROUP BY emp_id;
+
+SELECT SUM(total_sales), client_id 
+FROM works_with
+GROUP BY client_id;
+
+/* Wildcards */
+
+-- Find any client's who are an LLC 
+SELECT *
+FROM CLIENT
+WHERE client_name LIKE '%LLC';
+
+-- Find any branch suppliers who are in the label business
+SELECT *
+FROM branch_supplier
+WHERE supplier_name LIKE '%Label%';
+
+-- Find any employee born in October
+SELECT * 
+FROM employee
+WHERE birth_day LIKE '____-10%';
+
+-- Find any clients who are schools
+SELECT *
+FROM client
+WHERE client_name LIKE '%school%';
+
+/* UNIONS */
+-- Find a list of employee and branch names
+SELECT first_name
+FROM employee
+UNION
+SELECT branch_name
+FROM branch
+UNION
+SELECT client_name
+FROM client;
+
+-- Find a list of all clients & branch suppliers name
+-- Union just combines two tables
+SELECT client_name, branch_id
+FROM client
+UNION
+SELECT supplier_name, branch_id
+FROM branch_supplier;
+
+-- Find names of all employees who have
+-- sold over 30.000 to a single client 
+SELECT employee.first_name, employee.last_name
+FROM employee
+WHERE employee.emp_id IN (
+	SELECT works_with.emp_id 
+	FROM works_with
+	WHERE works_with.total_sales > 30000
+);
+
+-- Find all clients who are handled by the branch
+-- that Micheal Scott manages
+-- Assume you know Micheal's ID
+SELECT client.client_name
+FROM client
+WHERE client.branch_id = (
+	SELECT branch.branch_id
+	FROM branch
+	WHERE branch.mgr_id = 102
+    LIMIT 1
+);
+
+/* ON DELETE EXAMPLE 
+   EXAMPLE IS USING THE branch TABLE, use this code
+   remove or bring back the table to experiment with */
+DROP TABLE branch;
+CREATE TABLE branch (
+branch_id INT PRIMARY KEY,
+branch_name VARCHAR(40),
+mgr_id INT,
+mgr_start_date DATE,
+FOREIGN KEY(mgr_id) REFERENCES employee(emp_id) ON DELETE CASCADE -- ON DELETE CASCADE/ON DELETE SET NULL
+);
+
+DELETE FROM branch
+WHERE branch_id = 2;
+
+SELECT * from branch;
+SELECT * from branch_supplier;
+SELECT * from employee;
+
+-- TRIGGERS example
+CREATE TABLE trigger_test (
+	message VARCHAR(100)
+);
+
+-- Before a item is inserted in the employee table
+-- Create a row and add a value with This is a new employee
+DELIMITER $$
+CREATE
+	TRIGGER my_trigger BEFORE INSERT
+	ON employee
+	FOR EACH ROW BEGIN
+		INSERT INTO trigger_test VALUES ('This is a new employee');
+	END $$
+DELIMITER ;
+
+-- When a user gets inserted in the employee table
+-- Input his username in the trigger_test table
+DELIMITER $$
+CREATE 
+	TRIGGER my_triggerTwo BEFORE INSERT
+    ON employee
+    FOR EACH ROW BEGIN
+		INSERT INTO trigger_test VALUES(NEW.first_name);
+	END$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE
+	TRIGGER my_trigger3 BEFORE INSERT -- BEFORE DELETE/AFTER DELETE
+	ON employee
+	FOR EACH ROW BEGIN
+		IF NEW.sex = 'M' THEN
+			INSERT INTO trigger_test VALUES('Added a male employee');
+		ELSEIF NEW.sex = 'F' THEN
+			INSERT INTO trigger_test VALUES('Added a female employee');
+		ELSE 
+			INSERT INTO trigger_test VALUES('Added other employee');
+		END IF;
+	END $$
+DELIMITER ;
+
+DROP TRIGGER my_trigger;
+DROP TRIGGER my_triggerTwo;
+DROP TRIGGER my_trigger3;
+```
+
+# Cheatsheet
+![[Pasted image 20250625134925.png]]
+![[Pasted image 20250625134932.png]]![[Pasted image 20250625134936.png]]
