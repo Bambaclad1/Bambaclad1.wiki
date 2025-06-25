@@ -1,0 +1,571 @@
+Sources: [SQL Tutorial - FreeCodeCamp Youtube](https://www.youtube.com/watch?v=HXV3zeQKqGY), ChatGPT, my own brain.
+
+SQL is a language used to interact wth relational database management systems.
+
+A relational database management system is a application used to create and manage different databases.
+
+*SQL is spelled like "sequel, or S Q L as you pronounce it. Sequel sounds better for me."
+
+For this learning process we are using MySQL as its one of the populair database management system for beginners
+
+We are learning how to write code to create database, and tables, input and retrieve information and then write queries to get information out of a database. We are also seeing how to design database schemes. (a whole system, different tables and relations.) Basically everything you need to get started, database and schema design.
+
+# What is a database?
+What is a database in general, how is it used, why it used and what different database types exist?
+
+Databases are abbreviated as DB, a database is any collection of related information. Something like a phone book, a shopping list, todo list, your 5 best friends, and facebook user base.
+
+For example, this is information you want to store somewhere.
+
+| Shopping List |
+| ------------- |
+| Milk          |
+| Bread         |
+| Coffee        |
+The best way to store this is on paper, in your mind, or some notes app. But what if you're dealing with this?
+
+| Name         | Phone Number  |
+| ------------ | ------------- |
+| Raman        | +31 123456789 |
+| Raman 2      | +31 123456789 |
+| Raman 3      | +31 123456789 |
+| + 1000 items | + 100 items   |
+You can't put those 1000 items on paper or on your mind. That's going to be tedious. What if you can use a computer to store all of this?
+
+## What can we do with databases?
+Why use a computer to store a database? Because computers are actually great for storing databases. Computers are great at keeping track over large amounts of information.
+
+Lets take for example Amazon.com. They store information such as products, reviews, credit cards, user media etc. Trillion of pieces of information needs to be stored and readily available. 
+
+However, a shopping list, only tracks what consumer products that need to be purchased. This has 10 to 20 pieces of information.
+Security is not important for a shopping list BUT amazon stores credit cards, ssn addresses, phone numbers, and it needs to be secure.
+
+At Amazon the information is stored on a computer. A shopping list is stored on a piece of paper, or memory. A database doesn't have to be in a PC, but it has different environments. For amazon though, storing it on a PC is handy because trillions of information can be neatly stored, duplicatred, backed up. Basically, computers are great at storing databases.
+
+## How to create a database on a computer?
+It can be simple as using a .txt file to store information, excel file etc. But, if you're going to use a database with a application and store huge information, alot of people use special software for that.
+
+This is called Database Management Systems (DBMS). It is a special software program that helps creating and maintaining a database. You can manage large amounts of information, it handles security well (only authenticated people can access x data), backups, import, export data, interact with other applications and more.
+
+Lets take amazon for example again, Amazon.com interacts with the DBMS to create, read, update and delete information (Handle CRUD functionality.) Amazon tells the DBMS to do it, usually through API requests.
+
+This is where CRUD kicks in. It means Create Read Update Delete.
+It represents the four operations we do in a database.
+
+Create information in the database, new entries
+Read information in the database
+Update existing information
+Delete existing information
+
+These are the four core operationss we want the DBMS to perform for us. Any good DBMS can do all four of these things.
+
+## Two types of Databases
+![[Pasted image 20250623100958.png]]
+### Relational Databases (SQL)
+* Organizes data into one or more table
+* Each table has columns and rows.
+* A unique key identifies each row (UUID)
+
+a SQL database is by far the most populair type of database. Predefined tables are made to store stuff. A relational database is just like a excel sheet.
+### Non-Relational Databases (NoSQL)
+Any database that's not a relational database.
+* Organized data is anything but a traditional table
+* Key-value stores
+* Documents (JSON, XML)
+* Graphs
+* Flexible tables*
+
+### Relational Databases Example
+![[Pasted image 20250623101036.png]]
+These are two examples of tables. There is a student table, and a users table. They are relational, their name is linked to a ID, and tells what major they follow.
+If you'd ask SQL, "What Major is ID 3 following?"
+He'd say, English. Why? Because the ID uniquely indentifies someone.
+For example logging in a website, if you'd asked SQL
+"I just wrote a username, with a password. Does that username exist? Does that password exist and is that password right?" They are relational because they depend one each other.
+#### Basically...
+Relational Database Management System (RDMS) helps users create and maintain a relational database.
+	mySQL, Oracle, postgreSQL, mariaDB etc.
+
+RDMS uses SQL to communicate with RDBMS
+Structured Query Language (SQL)
+	Uses SQL as language
+	Used to perform CRUD operations and does other administrative tasks
+	Used to define tables and structures.
+	SQL code used on one RDBMS is not always portable to others withotu slight modifications
+### Non-Relational Database Example (noSQL / not just SQL)
+![[Pasted image 20250623101555.png]]
+Json is populair, and stores information non relational. They use graphs too, that is non relational, and key values. We aren't focussing on that this lesson.
+#### Basically...
+Non-Relational Database Management Systems (NRDBMS)
+helps users create and maintain a non-relational database
+	mongoDB, dynamoDB, apache cassandra, firebase, etc..
+
+There is NO language for interacting with NoSQL databases, they don't use SQL. Mostly they implement their own language.
+
+## Database Queries. 
+You're going to be doing this mostly. Queries are request to your RDBMS. 
+If a structure of a database becomes more complex, it becomes difficult to get the specific info we want. 
+Think of a query like a google search. It can work like that. We're not writing the query in english
+
+# Concluding what a Database is
+* Database is a collection of related information
+* Computers are great for storing database
+* Database Management Systems (DBMS) make it easy to create, maintain and secure a database.
+* DBMS allow you to perform C.R.U. D operations or other administrative tasks
+* Two types of databases, relational and non-relational 
+* Relational databases use SQL and store data in table with rows and columns
+* Non-Relational data store data using other data structure
+* Queries is a request that you'd make to the DBMS for specific piece of information in your database.
+
+# Database tables and keys
+![[Pasted image 20250623104215.png]]
+This is a example of a student table. There are column names, student id, name and their major. You are storing 3 pieces of information about it. All columns and relational databases are going to have these two things: Columns and rows.
+A column would define a single attribute (student_id, name or major) Rows would define a invdidual entry in the table. It would represent a single student. In a single row you store the studentid, name and major, as entry with actual data.
+Whenever you create a table, you want a special column called a primary key.
+
+The primary key uniquely defines a entry in the database. The student_is is the primary key. You can use the student id to seperate the rows. For example if you got a student with the same name and major, the student is is always unique. 
+
+Surrogate key is a key that has no mapping in the real world. Say for example when you got customers and name them 100
+Natural key is the same, you can just use a SSN (social security number) to uniquely identify someone. This has meaning and purpose in the real world, mapping in the real world.
+
+Foregin keys is a attribute that you can store on a database table that links you to another table. If you have a employee table and have a foreign key, it stores a primary key from another tablel in your own table.
+![[Pasted image 20250623105701.png]]See this as example. The Foreign key branch_id links to another table. It connects the employee to the branch to refer to. The branch, has a mgr_id, and that links it back to the employee.
+
+![[Pasted image 20250623110055.png]]
+You can also make your database more relational by including something to link back with in this relatonal table.
+
+![[Pasted image 20250623110236.png]]
+Do you see this table? This table has two attributes. See, because the id is the same, to identify the supplier you can use a second attribute. We call this a composite key. We use this because the branch id doesn't uniquely identify a row, and the supplier name not as well. That is why you need both to uniquely identify them both.
+A composite key can also refer two foreign keys. 
+![[Pasted image 20250623110752.png]]
+Look at this example, they both relate to other tables which makes up a primary key
+
+# SQL Knowledge
+SQL Is a language used to interact with RDBMS, SQL is similair to a programming language, it isn't but you can provide instructions to a rdbms.
+You can use SQL to get the RDBMS to do these things for you:
+	Create, retrieve, update & delete data
+	Create & manage databases
+	Design & create database tables
+	Perform administration tasks (security, user management, import/export etc...
+## Structured Query Language (SQL)
+Sql implementations vary between systems. Not all relational database managementy systems follow the SQT standard to a T.
+The concepts are the same, but implementation may vary. Every RDBMS implements SQL their own way. They are used slightly differently. Certain instructions might not work on one or other
+
+### SQL as a hybrid Language
+Did you know that SQL is a hybrid language? It is 4 types of languages in one.
+	Data Query Language (DQL)
+		used to query the database for information
+		get information that is already stored there
+	Data Definition Language (DDL)
+		used for defining database schemas
+	Data control Language (DCL)
+		Used for controlling access to the data in the database
+		User & permissions management
+	Data Manipulation Language (DML)
+		Used for inserting, updating, deleting data from the database.
+
+## Queries
+A query is a set of instructions given to the RDBMS (written in SQL) that tells the RDBMS what information you want it to retrieve for you.
+ps: you can also use a ORM to write queries beforehand and call them with code statements.
+	Tons of data in DB
+	Often hidden in complex schema
+	Goal is to only get the data you need.
+```sql
+SELECT employee.name, employee.age
+FROM employee
+WHERE employee.salary > 30000
+```
+This selects a employee name and age from the employee table who makes more then 30000 dollars. This is a example from a query.
+
+## Creating tables
+To create tables, you must understand what data you can put in a SQL table. 
+### Data types allowed in tables
+You can put those datatypes in it:
+```SQL
+INT -- Whole Numbers
+DECIMAL(M,N) -- Decimal Numbers - Exact Value
+VARCHAR(1) -- String of text of length 1
+BLOB -- Binary Large Object, Stores large data
+DATE -- 'YY-MM-DD'
+TIMESTAMP -- 'YY-MM-DD HH:MM:SS'
+```
+All of these data types are going to be used in any RDBMS in MySQL too. Specific RDBMS will allow you to use different ones,
+
+**INT**
+can't have decimal places after it. Just a number
+
+**DECIMAL**
+allows decimal numbers. the (M,N) is going to be in it. Amount of digits you want in it. If you'd put DECIMAL(10,4) then its going to store a decimal with 10 digits, and four after the comma.
+
+**VARCHAR**
+Variable Char, store a string of text. You can put a number in it. Tells what length you can put in it. VARCHAR(100) is max characters 100
+
+**BLOB**
+Binary Large Object. Structure that can store large amounts of binary data.
+Used for images or files. 
+
+**DATE**
+Specific date or time, YYYY-MM-DD
+
+**TIMESTAMP**
+similair to date. Can record when a item got inserted. More accurate, because HH:MM:SS
+
+These aren't all, but the one MYSQL offers.
+
+
+# Enough information, let's make our Database!
+## Create and connect to a Database
+First, make a database by putting this in your SQL running server CLI
+`CREATE DATABASE booking;`
+Now connect to it.
+
+List your database: `SHOW databases;`
+Use that booking Database: `USE booking;`
+You're now connected inside your database!
+
+## Create a table in your Database
+Syntax for creating a table:
+```sql
+CREATE TABLE booking (
+    id INT,
+    guests INT,
+    rate INT,
+    PRIMARY KEY (id) 
+);
+```
+This makes a table called booking in your database.
+Verify it by describing your table.
+`DESCRIBE booking;`
+Done!
+##### Add a extra column on the fly? No worries:
+```SQL
+/* add a extra column called bookingRating */
+ALTER TABLE booking ADD bookingRating DECIMAL(3,2);
+
+/* And get rid of it.. */
+ALTER TABLE booking DROP COLUMN bookingRating;
+
+```
+
+## Insert Information In Your Database
+Syntax for adding information in your booking
+```SQL
+INSERT INTO booking(id, guests, rate) VALUES(124, 'TEST123', 421);
+INSERT INTO booking(id, guests, rate) VALUES(512, 'TESTT', 320);
+
+/* Wait... make it prettier.. */
+INSERT INTO booking (
+	id, guests, rate
+	) VALUES (
+	512, 
+	'TESTT',
+	320
+);
+/* Looks cleaner..! */
+```
+Let print out our bookings, shall we?
+```SQL
+SELECT * FROM booking;
+```
+This gives..
+```
++------------+--------+------+-----------------+-----------+-----------+--------+-----------+---------------+---------------+  
+| id | guests | rate | guestName | userId | guestId | rating | paymentId | paymentMethod | paymentStatus |  
++------------+--------+------+-----------------+-----------+-----------+--------+-----------+---------------+---------------+  
+| 1 | NULL | NULL | TEST123 | NULL | NULL | NULL | 13123123 | NULL | Not paid |  
+| 2 | NULL | NULL | TESTT | NULL | NULL | NULL | 111112222 | NULL | Not paid |  
+| 918124151 | 3 | 320 | Mike Tyson | 1234566 | 12341251 | 0.70 | 1155332 | creditcard | Not paid |  
+| 1234567890 | 6 | 420 | Micheal Jackson | 144144144 | 122122122 | 0.57 | 11251251 | klarna | Not paid |  
+| 1241242124 | 2 | 500 | Raman | 1231234 | 123123 | 0.85 | 11223344 | ideal | Not paid |  
++------------+--------+------+-----------------+-----------+-----------+--------+-----------+---------------+---------------+
+```
+atleast for me, because my table id different. But this prints out nicely. Not like this bad example.
+## Constraints
+#### NOT NULL
+```SQL
+CREATE TABLE booking (
+    id INT ,
+    guests INT NOT NULL,
+    rate INT,
+    PRIMARY KEY (id) 
+);
+```
+What is NOT NULL? Not null tells your database that the guests it not allowed to be NULL/EMPTY. If it is, your program won't put your data in the table, and will give a error and prevent you from putting data in this table.
+
+#### UNIQUE
+```SQL
+CREATE TABLE booking (
+    id INT,
+    guests INT,
+    rate INT,
+    paymentId INT UNIQUE,
+    PRIMARY KEY (id)
+);
+```
+What does UNIQUE say? UNIQUE has been applied for the paymentId, that means that every data must have a unique paymentId. If you did this for example:
+```sql
+INSERT INTO booking(id, guestName, paymentId) VALUES(15, 'TEST123', 13123123);
+INSERT INTO booking(id, guestName, paymentId) VALUES(16, 'TESTT', 13123123);
+
+```
+see how the paymentId is the same?
+***|0|40|10:01:45|INSERT INTO booking(id, guestName, paymentId) VALUES(16, 'TESTT', 13123123)|Error Code: 1062. Duplicate entry '13123123' for key 'booking.paymentId'|0.016 sec|***
+
+This error will be given! Handy constraint for unique values!
+> [!Note]
+> A Primary Key is a constraint that is NOT NULL and UNIQUE by default.
+
+#### DEFAULT
+```SQL
+CREATE TABLE booking (
+    id INT,
+    guests INT,
+    rate INT,
+    paymentId INT,
+    paymentStatus VARCHAR(20) DEFAULT 'Not Paid',
+    PRIMARY KEY (id) 
+);
+```
+So, what does DEFAULT do? Default defaults a value to something you write down if the data for this table wasn't given.
+```SQL
+INSERT INTO booking (
+	id, guests, rate, guestName, userId, guestId, rating, paymentId, paymentMethod
+    ) VALUES (
+	918124151,
+    3,
+    320,
+    'Mike Tyson',
+    1234566,
+    12341251,
+	0.70,
+    1155332,
+    'creditcard'
+);
+```
+Do you see how this booking query doesn't have the paymentStatus? This is all extra info not written down, but this isn't assigned with a paymentStatus. So, SQL will default it to your query, which is for this case "Not Paid".
+
+#### AUTO_INCREMENT
+```SQL
+CREATE TABLE booking (
+    id INT AUTO_INCREMENT,
+    guests INT,
+    rate INT,
+    paymentId INT,
+    PRIMARY KEY (id) 
+);
+```
+Do you see that this table has a AUTO_INCREMENT constraint assigned to it?
+What it does, if that if a value isn't assigned to a auto_increment table, it will automatically go from given value, and go higher.
+
+That means that those two items which miss a id...
+```sql
+INSERT INTO booking(guestName, paymentId) VALUES('TEST123', 13123123);
+INSERT INTO booking(guestName, paymentId) VALUES('TESTT', 131423123);
+```
+Will in fact NOT give a error. Instead, it will give the first one ID 1, and the second one ID 2, and so on...
+#### DISTINCT
+```SQL
+SELECT DISTINCT super_id
+from employee;
+```
+Say you have these super id's
+```sql
+|100|100|100|102|102|102|106|106|
+```
+And you want to know how much unique super id's there are...
+Run that command and you'll get..
+```SQL
+|100|102|106|
+```
+sick!
+## Comparing Operators.
+```cpp
+=, // equals
+<>, // not equals
+>, // greater than
+<, // less than
+>=, // greater than or equal
+<=, // less than or equal
+AND, // and
+OR, // or
+```
+
+## IMPORTANT!
+From this part on, the CompanyDatabase examples will be used. They will be linked ***HERE (FIXME).*** If you want to work with this documentation, replicate the schema's by using the following SQL file.
+## Update & Delete data
+
+## Union
+UNION combines the data from two SELECT statements
+Rules: Same number of columns in both statement, similair datatype.
+
+## Joins
+![[Pasted image 20250625105357.png]]
+#### Inner Join
+```SQL
+-- Find all branches and the names off their managers
+SELECT employee.emp_id, employee.first_name, branch.branch_name
+FROM employee
+JOIN branch
+ON employee.emp_id = branch.mgr_id
+```
+#### Left Join
+```SQL
+-- Find all branches and the names off their managers
+SELECT employee.emp_id, employee.first_name, branch.branch_name
+FROM employee
+LEFT JOIN branch
+ON employee.emp_id = branch.mgr_id
+```
+#### Right Join
+```SQL
+SELECT employee.emp_id, employee.first_name, branch.branch_name
+FROM employee
+RIGHT JOIN branch
+ON employee.emp_id = branch.mgr_id
+```
+
+## Nested Queries
+A nested query is a query where you use multiple select statements
+
+
+## On Delete
+If you were to delete a employee from a table, who has a foreign key defined. In the Database example, if we were to delete employee 102, which is a supervisor (refer to the Branch table which explains that emp_id 102 is a manager), what will happen with the manager id?
+![[Pasted image 20250625110223.png]]![[Pasted image 20250625110312.png]]As seen on the picture above, employee 102 is a manager of a branch. His mgr_id referred to the whole table? What would happen? How do you handle this situation?
+There are two things you can do to prepare for this situation.
+### ON DELETE SET NULL
+If you delete one of the employees who is a manager (102), the mgr_id will be null.
+![[Pasted image 20250625110825.png]]
+Eventually, branch 2's mgr_id will be null.
+![[Pasted image 20250625110939.png]]
+The employee table will also not reference the super_id anymore.
+### ON DELETE CASCADE
+```SQL
+mysql> select * from branch;  
++-----------+-------------+--------+----------------+  
+| branch_id | branch_name | mgr_id | mgr_start_date |  
++-----------+-------------+--------+----------------+  
+| 1 | Corporate | 100 | 2006-02-09 |  
+| 2 | Scranton | NULL | 1992-04-06 |  
+| 3 | Stamford | 106 | 1998-02-13 |  
++-----------+-------------+--------+----------------+  
+4 rows in set (0.00 sec)
+  
+mysql> select * from branch_supplier;  
++-----------+---------------------+------------------+  
+| branch_id | supplier_name | supply_type |  
++-----------+---------------------+------------------+  
+| 2 | Hammer Mill | Paper |  
+| 2 | J.T. Forms & Labels | Custom Forms |  
+| 2 | Uni-ball | Writing Utensils |  
+| 3 | Hammer Mill | Paper |  
+| 3 | Patriot Paper | Paper |  
+| 3 | Stamford Lables | Custom Forms |  
+| 3 | Uni-ball | Writing Utensils |  
++-----------+---------------------+------------------+  
+7 rows in set (0.00 sec)
+```
+For this example, I'm using the branch and branch supplier table. What if, say, you delete the branch id 2? The branch_supplier uses the branch_id and supplier_name as primary key, remember?
+`DELETE FROM branch WHERE branch_id = 2;`
+```SQL
+mysql> SELECT * from branch;  
++-----------+-------------+--------+----------------+  
+| branch_id | branch_name | mgr_id | mgr_start_date |  
++-----------+-------------+--------+----------------+  
+| 1 | Corporate | 100 | 2006-02-09 |  
+| 3 | Stamford | 106 | 1998-02-13 |  
++-----------+-------------+--------+----------------+  
+2 rows in set (0.00 sec)
+
+mysql> SELECT * from branch_supplier;  
++-----------+-----------------+------------------+  
+| branch_id | supplier_name | supply_type |  
++-----------+-----------------+------------------+  
+| 3 | Hammer Mill | Paper |  
+| 3 | Patriot Paper | Paper |  
+| 3 | Stamford Lables | Custom Forms |  
+| 3 | Uni-ball | Writing Utensils |  
++-----------+-----------------+------------------+  
+4 rows in set (0.00 sec)
+```
+Because **branch_id 2** was deleted, all other entries in the database cross referencing or having a relation (***Having a Foreign Key***) is deleted as well.
+
+#### Concluded...
+If you make a table, and enter ON DELETE SET NULL, every other table having a foreign key related to that will be set to **NULL**
+
+If you make a table, and enter ON DELETE CASCADE, every other table having a foreign key related to that, their rows will be **DELETED.**
+
+Its a best practise to set items NULL whenever they are not a PRIMARY KEY as a FOREIGN KEY, because if your table includes a primary_key that will be set to null... that isn't a wise idea.
+Its better to use CASCADE, to just delete the entire row, to avoid database conflicts, and item's without a primary key.
+
+Which approach you have to take is something you have to decide while designing your database.
+
+## Triggers
+A trigger is a block of SQL code which you can write which will define a certain action that should happen when a certain operation gets performed on the database. 
+You can write a trigger when a entry for example is added in a particiulair table in the database. 
+
+> [!IMPORTANT ]
+> Before writing your triggers, make sure to write the following.
+> `DELIMITER $$` before inserting your command, and `DELIMITER ;` after. This is
+> because triggers have references to a semi colon for ending sentences, and 
+> if you were to not type it, your trigger would be finished writing while it isn't
+> This is also why you have to write your triggers in the CLI.
+
+A trigger is exactly what it sounds like. If for example, you were to perform a action, there will be a automated response. This can be really handed if used well to perform actions, and improve your workflow.
+Below will be examples of triggers, but first you need to make a test trigger table to actually let it perform its triggers.
+`CREATE TABLE trigger_test (message VARCHAR(100));`
+
+Now lets look at some examples for triggers.
+***Scenario: Before a item is inserted into the employee table, let the other table know about this***
+```SQL
+DELIMITER $$
+CREATE
+	TRIGGER my_trigger BEFORE INSERT
+	ON employee
+	FOR EACH ROW BEGIN
+		INSERT INTO trigger_test VALUES ('This is a new employee');
+	END $$
+DELIMITER ;
+```
+Now every time you would make a employee, it will add a item to your trigger_test saying this is a new employee.
+
+***Scenario: When a user gets inserted in the employee table, send his username in the trigger_test table.***
+```SQL
+DELIMITER $$
+CREATE 
+	TRIGGER my_triggerTwo BEFORE INSERT
+    ON employee
+    FOR EACH ROW BEGIN
+		INSERT INTO trigger_test VALUES(NEW.first_name);
+	END$$
+DELIMITER ;
+```
+Now that every time when you make a employee, it will add a item to your trigger_test, with the employee's first name.
+
+***Scenario: When a user gets inserted in the employee table, find out if hes either male or female. If none, put other.***
+```sql
+DELIMITER $$
+CREATE
+	TRIGGER my_trigger3 BEFORE INSERT -- BEFORE DELETE/AFTER DELETE
+	ON employee
+	FOR EACH ROW BEGIN
+		IF NEW.sex = 'M' THEN
+			INSERT INTO trigger_test VALUES('Added a male employee');
+		ELSEIF NEW.sex = 'F' THEN
+			INSERT INTO trigger_test VALUES('Added a female employee');
+		ELSE 
+			INSERT INTO trigger_test VALUES('Added other employee');
+		END IF;
+	END $$
+DELIMITER ;
+```
+Now that every time when you make a employee, it will add a item to your trigger_test based on the employee you add his gender. If he is a male, or she is a female, or it is something else, that will be saved.
+
+Now, since you made those triggers, here is the code for adding a employee!
+```SQL
+INSERT INTO employee  
+VALUES(109, 'Oscar', 'Martinez', '1968-02-19', 'M', 69000, 106, 3);
+```
+And, after choosing one of the triggers, or multiple, print the table out and see if your triggers worked.
+`SELECT * FROM trigger_test`
+
+
