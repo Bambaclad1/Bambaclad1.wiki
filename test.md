@@ -10,9 +10,7 @@ For this learning process we are using MySQL as its one of the populair database
 
 We are learning how to write code to create database, and tables, input and retrieve information and then write queries to get information out of a database. We are also seeing how to design database schemes. (a whole system, different tables and relations.) Basically everything you need to get started, database and schema design.
 
-
-
-***Table of contents***
+# ***Table of contents***
 - [[#What can we do with databases?|What can we do with databases?]]
 - [[#How to create a database on a computer?|How to create a database on a computer?]]
 - [[#Two types of Databases|Two types of Databases]]
@@ -39,8 +37,9 @@ We are learning how to write code to create database, and tables, input and retr
 		- [[#Data types allowed in tables#AUTO_INCREMENT|AUTO_INCREMENT]]
 		- [[#Data types allowed in tables#DISTINCT|DISTINCT]]
 - [[#Comparing Operators.|Comparing Operators.]]
-- [[#IMPORTANT!|IMPORTANT!]]
 - [[#Update & Delete data|Update & Delete data]]
+- [[#More complex queries|More complex queries]]
+- [[#IMPORTANT!|IMPORTANT!]]
 - [[#Union|Union]]
 - [[#Joins|Joins]]
 		- [[#Data types allowed in tables#Inner Join|Inner Join]]
@@ -52,6 +51,11 @@ We are learning how to write code to create database, and tables, input and retr
 	- [[#On Delete#ON DELETE CASCADE|ON DELETE CASCADE]]
 		- [[#ON DELETE CASCADE#Concluded...|Concluded...]]
 - [[#Triggers|Triggers]]
+- [[#Starter Query File|Starter Query File]]
+- [[#Company Example|Company Example]]
+	- [[#Company Example#Create Company Structure|Create Company Structure]]
+	- [[#Company Example#Populate Company Database|Populate Company Database]]
+	- [[#Company Example#Query Company Database|Query Company Database]]
 
 
 
@@ -727,7 +731,47 @@ See the result in working? Now you can drop it, and get rid of them, and continu
 DROP TRIGGER my_trigger;
 ```
 
-# SQL Queries, copy paste
+# ERD Diagrams
+A entity relationship diagram expresses the logical design of a database in a visual way.
+If you made a flowchart, class diagram or sequence diagram before, this is going to be pretty similar.
+## The Crows Foot Notation
+ ![[Pasted image 20250626103012.png]]
+ You can use the Crows Foot Notation to make your diagram.
+ The best way to learn this is by doing it yourself. I recommend using lucid.app for this. It is really interesting.
+ 
+![[Aurora DSQL ERD Diagram 1.png]]Hereby a example of a ERD Diagram in crow's foot notation.
+
+The crow foot defines the relationship with the booking from the property:
+`property >O--- booking`
+*The property can have zero, or many bookings.*
+This makes sense right? Because a property can have zero bookings, twenty bookings, ten bookings, basically multiple. You only need to define if its one, or many. No specific amount after tw
+
+
+The other way around, the booking defines the relationship with the property from the booking:
+`booking -||--- property`
+*The booking can only have one property.*
+That makes sense too right? A booking is referred to a property_id, and that can't have multiple.
+
+Hereby more examples:
+```JS
+/ booking -||--- payment
+// The booking can only have one payment only.
+
+/ payment -||---- booking
+// There is only one payment for a booking. 
+// There can be scenarios when Klarna is used or a late payment, but that is handled well for the scenario.
+------
+
+/ property -||---- user
+// A property can only be associated with one user.
+// Wait, i just had a really good idea, what if we were able to host a property with multiple hosts? Actually, nevermind. That is a terrible ieea.
+
+/ user >O---- property
+// A user can have zero, one or multiple properties
+
+```
+This way, you can visually describe your diagram, and make other people understand your ER diagram. Good luck! ᕦ(ò_óˇ)ᕤ
+# SQL Queries
 ## Starter Query File
 ```SQL
 /* CONNECT TO A DB */
