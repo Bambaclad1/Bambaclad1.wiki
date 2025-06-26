@@ -86,6 +86,7 @@ The best way to store this is on paper, in your mind, or some notes app. But wha
 | Raman 3      | +31 123456789 |
 | + 1000 items | + 100 items   |
 You can't put those 1000 items on paper or on your mind. That's going to be tedious. What if you can use a computer to store all of this?
+That is what databases are for. To store all this enormous amounts of information to. 
 
 ## What can we do with databases?
 Why use a computer to store a database? Because computers are actually great for storing databases. Computers are great at keeping track over large amounts of information.
@@ -93,14 +94,20 @@ Why use a computer to store a database? Because computers are actually great for
 Lets take for example Amazon.com. They store information such as products, reviews, credit cards, user media etc. Trillion of pieces of information needs to be stored and readily available. 
 
 However, a shopping list, only tracks what consumer products that need to be purchased. This has 10 to 20 pieces of information.
-Security is not important for a shopping list BUT amazon stores credit cards, ssn addresses, phone numbers, and it needs to be secure.
+Security is not important for a shopping list BUT Amazon stores Credit cards, Social Securtity addresses, phone numbers, and it needs to be secure.
 
 At Amazon the information is stored on a computer. A shopping list is stored on a piece of paper, or memory. A database doesn't have to be in a PC, but it has different environments. For amazon though, storing it on a PC is handy because trillions of information can be neatly stored, duplicatred, backed up. Basically, computers are great at storing databases.
+
+Why use a database for this?
+* Computers are great at handling databases.
+* Computers can store trillion pieces of information
+* The data can be secured
+* Retrieving the information is very easy, if you learn the language.
 
 ## How to create a database on a computer?
 It can be simple as using a .txt file to store information, excel file etc. But, if you're going to use a database with a application and store huge information, alot of people use special software for that.
 
-This is called Database Management Systems (DBMS). It is a special software program that helps creating and maintaining a database. You can manage large amounts of information, it handles security well (only authenticated people can access x data), backups, import, export data, interact with other applications and more.
+That would be called a Database Management Systems (DBMS). It is a special software program that helps creating and maintaining a database. You can manage large amounts of information, it handles security well (only authenticated people can access x data), backups, import, export data, interact with other applications and more.
 
 Lets take amazon for example again, Amazon.com interacts with the DBMS to create, read, update and delete information (Handle CRUD functionality.) Amazon tells the DBMS to do it, usually through API requests.
 
@@ -112,9 +119,10 @@ Read information in the database
 Update existing information
 Delete existing information
 
-These are the four core operationss we want the DBMS to perform for us. Any good DBMS can do all four of these things.
+These are the four core operations we want the DBMS to perform for us. Any good DBMS can do all four of these things.
 
 ## Two types of Databases
+There are two types of databases. What are the two types you may ask? Relational and non-Relational. See below.
 ![Pasted image 20250623100958](https://github.com/user-attachments/assets/a9a6bac6-3d7c-4771-becc-213b800c06aa)
 
 ### Relational Databases (SQL)
@@ -122,7 +130,7 @@ These are the four core operationss we want the DBMS to perform for us. Any good
 * Each table has columns and rows.
 * A unique key identifies each row (UUID)
 
-a SQL database is by far the most populair type of database. Predefined tables are made to store stuff. A relational database is just like a excel sheet.
+A SQL database is by far the most populair type of database. Predefined tables are made to store stuff. A relational database is just like a excel sheet.
 ### Non-Relational Databases (NoSQL)
 Any database that's not a relational database.
 * Organized data is anything but a traditional table
@@ -137,22 +145,22 @@ Any database that's not a relational database.
 These are two examples of tables. There is a student table, and a users table. They are relational, their name is linked to a ID, and tells what major they follow.
 If you'd ask SQL, "What Major is ID 3 following?"
 He'd say, English. Why? Because the ID uniquely indentifies someone.
-For example logging in a website, if you'd asked SQL
-"I just wrote a username, with a password. Does that username exist? Does that password exist and is that password right?" They are relational because they depend one each other.
+For example logging in a website, if you'd asked SQL: 
+"I just wrote a username, with a password. Does that username exist? Does that password exist and is that password right?" **They are relational because they depend one each other.**
 #### Basically...
 Relational Database Management System (RDMS) helps users create and maintain a relational database.
 	mySQL, Oracle, postgreSQL, mariaDB etc.
 
 RDMS uses SQL to communicate with RDBMS
 Structured Query Language (SQL)
-	Uses SQL as language
-	Used to perform CRUD operations and does other administrative tasks
-	Used to define tables and structures.
-	SQL code used on one RDBMS is not always portable to others withotu slight modifications
+* Uses SQL as language
+* Used to perform CRUD operations and does other administrative tasks
+* Used to define tables and structures.
+* SQL code used on one RDBMS is not always portable to others without slight modifications
 ### Non-Relational Database Example (noSQL / not just SQL)
 ![Pasted image 20250623101555](https://github.com/user-attachments/assets/09733e3a-cc72-460d-ab49-c666a9120f5c)
-
-Json is populair, and stores information non relational. They use graphs too, that is non relational, and key values. We aren't focussing on that this lesson.
+An good example of a Non-relational database could be a text editor on your computer. It stores data which isn't related to each other.
+JSON is populair, and stores information non relational. They use graphs too, that is non relational, and key values. We aren't focusing on that this doc.
 #### Basically...
 Non-Relational Database Management Systems (NRDBMS)
 helps users create and maintain a non-relational database
@@ -163,13 +171,13 @@ There is NO language for interacting with NoSQL databases, they don't use SQL. M
 ## Database Queries. 
 You're going to be doing this mostly. Queries are request to your RDBMS. 
 If a structure of a database becomes more complex, it becomes difficult to get the specific info we want. 
-Think of a query like a google search. It can work like that. We're not writing the query in english
+Think of a query like a google search. It can work like that. It's not too hard because it uses English keywords, and if you've written code before than you will likely not have a problem adapting to SQL.
 
 # Concluding what a Database is
 * Database is a collection of related information
 * Computers are great for storing database
 * Database Management Systems (DBMS) make it easy to create, maintain and secure a database.
-* DBMS allow you to perform C.R.U. D operations or other administrative tasks
+* DBMS allow you to perform C.R.U.D operations or other administrative tasks
 * Two types of databases, relational and non-relational 
 * Relational databases use SQL and store data in table with rows and columns
 * Non-Relational data store data using other data structure
@@ -179,22 +187,32 @@ Think of a query like a google search. It can work like that. We're not writing 
 ![Pasted image 20250623104215](https://github.com/user-attachments/assets/1289e6fe-adac-4637-90e0-b9afd3af263a)
 
 This is a example of a student table. There are column names, student id, name and their major. You are storing 3 pieces of information about it. All columns and relational databases are going to have these two things: Columns and rows.
-A column would define a single attribute (student_id, name or major) Rows would define a invdidual entry in the table. It would represent a single student. In a single row you store the studentid, name and major, as entry with actual data.
+A column would define a single attribute (student_id, name or major) Rows would define a individual entry in the table. It would represent a single student. In a single row you store the studentid, name and major, as entry with actual data.
 Whenever you create a table, you want a special column called a primary key.
 
-The primary key uniquely defines a entry in the database. The student_is is the primary key. You can use the student id to seperate the rows. For example if you got a student with the same name and major, the student is is always unique. 
+The primary key uniquely defines a entry in the database. The student_is is the primary key. You can use the student id to separate the rows. For example if you got a student with the same name and major, the student is is always unique. 
 
-Surrogate key is a key that has no mapping in the real world. Say for example when you got customers and name them 100
-Natural key is the same, you can just use a SSN (social security number) to uniquely identify someone. This has meaning and purpose in the real world, mapping in the real world.
+Surrogate key is a key that has no mapping in the real world. Say for example when you got customers and name them 100. This refers to just probably a UUID or something. However, say you have a house, and the house id was 20 or something. And you would save that in your database? That is what we call a Natural key.
+
+A Natural key is the same, you can just use a SSN (social security number) to uniquely identify someone. This has meaning and purpose in the real world, mapping in the real world.
 
 Foregin keys is a attribute that you can store on a database table that links you to another table. If you have a employee table and have a foreign key, it stores a primary key from another tablel in your own table.
 ![Pasted image 20250623105701](https://github.com/user-attachments/assets/73871da2-9b66-4e1c-9ea2-605b06e01f33)
 
-]See this as example. The Foreign key branch_id links to another table. It connects the employee to the branch to refer to. The branch, has a mgr_id, and that links it back to the employee.
+See this as example. The Foreign key branch_id links to another table. It connects the employee to the branch to refer to. The branch, has a mgr_id, and that links it back to the employee.
+
+This is my way of explaining it in my style
+Employee: Hey Branch, I got a branch_id from your table in my table
+Branch: Oh, why so?
+Employee: Well, I got employees right? They work at different branches, different locations. But i have to find a way to make the database show that they are related to the branches. So, I have this cool thing called a Foreign Key! 
+Branch: That sounds amazing! How are you going to do that?
+Employee: Well first ill do a `CREATE TABLE(`-
+Branch: Shush, it is too early to tell the user about SQL commands yet.
+Employee: yeah, you're right..
 
 ![Pasted image 20250623110055](https://github.com/user-attachments/assets/6934bffb-81fa-4ddd-8771-f77eba6105ca)
 
-You can also make your database more relational by including something to link back with in this relatonal table.
+You can also make your database more relational by including something to link back with in this relational table.
 
 ![Pasted image 20250623110236](https://github.com/user-attachments/assets/605ca7d5-cbe5-4316-9db4-3125601af513)
 
@@ -206,14 +224,14 @@ A composite key can also refer two foreign keys.
 Look at this example, they both relate to other tables which makes up a primary key
 
 # SQL Knowledge
-SQL Is a language used to interact with RDBMS, SQL is similair to a programming language, it isn't but you can provide instructions to a rdbms.
+SQL Is a language used to interact with RDBMS, SQL is similar to a programming language, it isn't but you can provide instructions to a rdbms.
 You can use SQL to get the RDBMS to do these things for you:
 	Create, retrieve, update & delete data
 	Create & manage databases
 	Design & create database tables
 	Perform administration tasks (security, user management, import/export etc...
 ## Structured Query Language (SQL)
-Sql implementations vary between systems. Not all relational database managementy systems follow the SQT standard to a T.
+SQL implementations vary between systems. Not all relational database management systems follow the SQT standard to a T.
 The concepts are the same, but implementation may vary. Every RDBMS implements SQL their own way. They are used slightly differently. Certain instructions might not work on one or other
 
 ### SQL as a hybrid Language
