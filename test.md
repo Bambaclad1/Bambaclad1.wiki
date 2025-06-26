@@ -109,7 +109,8 @@ Delete existing information
 These are the four core operationss we want the DBMS to perform for us. Any good DBMS can do all four of these things.
 
 ## Two types of Databases
-![[Pasted image 20250623100958.png]]
+![Pasted image 20250623100958](https://github.com/user-attachments/assets/a9a6bac6-3d7c-4771-becc-213b800c06aa)
+
 ### Relational Databases (SQL)
 * Organizes data into one or more table
 * Each table has columns and rows.
@@ -125,7 +126,8 @@ Any database that's not a relational database.
 * Flexible tables*
 
 ### Relational Databases Example
-![[Pasted image 20250623101036.png]]
+![Pasted image 20250623101036](https://github.com/user-attachments/assets/5e2ada36-7b39-405d-829c-e6dd09b57b16)
+
 These are two examples of tables. There is a student table, and a users table. They are relational, their name is linked to a ID, and tells what major they follow.
 If you'd ask SQL, "What Major is ID 3 following?"
 He'd say, English. Why? Because the ID uniquely indentifies someone.
@@ -142,7 +144,8 @@ Structured Query Language (SQL)
 	Used to define tables and structures.
 	SQL code used on one RDBMS is not always portable to others withotu slight modifications
 ### Non-Relational Database Example (noSQL / not just SQL)
-![[Pasted image 20250623101555.png]]
+![Pasted image 20250623101555](https://github.com/user-attachments/assets/09733e3a-cc72-460d-ab49-c666a9120f5c)
+
 Json is populair, and stores information non relational. They use graphs too, that is non relational, and key values. We aren't focussing on that this lesson.
 #### Basically...
 Non-Relational Database Management Systems (NRDBMS)
@@ -167,7 +170,8 @@ Think of a query like a google search. It can work like that. We're not writing 
 * Queries is a request that you'd make to the DBMS for specific piece of information in your database.
 
 # Database tables and keys
-![[Pasted image 20250623104215.png]]
+![Pasted image 20250623104215](https://github.com/user-attachments/assets/1289e6fe-adac-4637-90e0-b9afd3af263a)
+
 This is a example of a student table. There are column names, student id, name and their major. You are storing 3 pieces of information about it. All columns and relational databases are going to have these two things: Columns and rows.
 A column would define a single attribute (student_id, name or major) Rows would define a invdidual entry in the table. It would represent a single student. In a single row you store the studentid, name and major, as entry with actual data.
 Whenever you create a table, you want a special column called a primary key.
@@ -178,15 +182,21 @@ Surrogate key is a key that has no mapping in the real world. Say for example wh
 Natural key is the same, you can just use a SSN (social security number) to uniquely identify someone. This has meaning and purpose in the real world, mapping in the real world.
 
 Foregin keys is a attribute that you can store on a database table that links you to another table. If you have a employee table and have a foreign key, it stores a primary key from another tablel in your own table.
-![[Pasted image 20250623105701.png]]See this as example. The Foreign key branch_id links to another table. It connects the employee to the branch to refer to. The branch, has a mgr_id, and that links it back to the employee.
+![Pasted image 20250623105701](https://github.com/user-attachments/assets/73871da2-9b66-4e1c-9ea2-605b06e01f33)
 
-![[Pasted image 20250623110055.png]]
+]See this as example. The Foreign key branch_id links to another table. It connects the employee to the branch to refer to. The branch, has a mgr_id, and that links it back to the employee.
+
+![Pasted image 20250623110055](https://github.com/user-attachments/assets/6934bffb-81fa-4ddd-8771-f77eba6105ca)
+
 You can also make your database more relational by including something to link back with in this relatonal table.
 
-![[Pasted image 20250623110236.png]]
+![Pasted image 20250623110236](https://github.com/user-attachments/assets/605ca7d5-cbe5-4316-9db4-3125601af513)
+
 Do you see this table? This table has two attributes. See, because the id is the same, to identify the supplier you can use a second attribute. We call this a composite key. We use this because the branch id doesn't uniquely identify a row, and the supplier name not as well. That is why you need both to uniquely identify them both.
 A composite key can also refer two foreign keys. 
-![[Pasted image 20250623110752.png]]
+
+![Pasted image 20250623110752](https://github.com/user-attachments/assets/3d654b8f-cc21-4424-bd77-997ca2293b3b)
+
 Look at this example, they both relate to other tables which makes up a primary key
 
 # SQL Knowledge
@@ -532,7 +542,8 @@ The only thing what this does, is queries the client_name and branch_id from the
 ```
 This would be your response.
 ## Joins
-![[Pasted image 20250625105357.png]]
+![Pasted image 20250625105357](https://github.com/user-attachments/assets/45707892-3164-45e5-ac6f-5464260613e2)
+
 #### Inner Join
 ```SQL
 -- Find all branches and the names off their managers
@@ -588,13 +599,20 @@ WHERE client.branch_id = (
 
 ## On Delete
 If you were to delete a employee from a table, who has a foreign key defined. In the Database example, if we were to delete employee 102, which is a supervisor (refer to the Branch table which explains that emp_id 102 is a manager), what will happen with the manager id?
-![[Pasted image 20250625110223.png]]![[Pasted image 20250625110312.png]]As seen on the picture above, employee 102 is a manager of a branch. His mgr_id referred to the whole table? What would happen? How do you handle this situation?
+
+![Pasted image 20250625110223](https://github.com/user-attachments/assets/2e7df660-2f1f-418a-852a-dfae75d0abdd)
+![Pasted image 20250625110312](https://github.com/user-attachments/assets/4694733c-af59-4898-8f46-08f41b4f9546)
+
+As seen on the picture above, employee 102 is a manager of a branch. His mgr_id referred to the whole table? What would happen? How do you handle this situation?
 There are two things you can do to prepare for this situation.
 ### ON DELETE SET NULL
 If you delete one of the employees who is a manager (102), the mgr_id will be null.
-![[Pasted image 20250625110825.png]]
+![Pasted image 20250625110825](https://github.com/user-attachments/assets/6e8e7989-e70c-40bf-9ab7-fd0dc486a761)
+
 Eventually, branch 2's mgr_id will be null.
-![[Pasted image 20250625110939.png]]
+
+![Pasted image 20250625110939](https://github.com/user-attachments/assets/cdab1f27-15ef-447c-9f05-71587958a390)
+
 The employee table will also not reference the super_id anymore.
 ### ON DELETE CASCADE
 ```SQL
@@ -735,11 +753,15 @@ DROP TRIGGER my_trigger;
 A entity relationship diagram expresses the logical design of a database in a visual way.
 If you made a flowchart, class diagram or sequence diagram before, this is going to be pretty similar.
 ## The Crows Foot Notation
- ![[Pasted image 20250626103012.png]]
+
+![Pasted image 20250626103012](https://github.com/user-attachments/assets/5aa9326a-e5fe-4a97-abc1-cd968ca9687d)
+
  You can use the Crows Foot Notation to make your diagram.
  The best way to learn this is by doing it yourself. I recommend using lucid.app for this. It is really interesting.
+
+![Aurora DSQL ERD Diagram 1](https://github.com/user-attachments/assets/f5c5b1e2-17b8-443b-ab6c-cf4079d784ae)
  
-![[Aurora DSQL ERD Diagram 1.png]]Hereby a example of a ERD Diagram in crow's foot notation.
+Hereby a example of a ERD Diagram in crow's foot notation.
 
 The crow foot defines the relationship with the booking from the property:
 `property >O--- booking`
