@@ -8,55 +8,61 @@ A relational database management system is a application used to create and mana
 
 For this learning process we are using MySQL as its one of the populair database management system for beginners
 
-We are learning how to write code to create database, and tables, input and retrieve information and then write queries to get information out of a database. We are also seeing how to design database schemes. (a whole system, different tables and relations.) Basically everything you need to get started, database and schema design.
+We are learning how to write code to create database, and tables, input and retrieve information and then write queries to get information out of a database.
 
-# ***Table of contents***
-- [[#What can we do with databases?|What can we do with databases?]]
-- [[#How to create a database on a computer?|How to create a database on a computer?]]
-- [[#Two types of Databases|Two types of Databases]]
-	- [[#Two types of Databases#Relational Databases (SQL)|Relational Databases (SQL)]]
-	- [[#Two types of Databases#Non-Relational Databases (NoSQL)|Non-Relational Databases (NoSQL)]]
-	- [[#Two types of Databases#Relational Databases Example|Relational Databases Example]]
-		- [[#Relational Databases Example#Basically...|Basically...]]
-	- [[#Two types of Databases#Non-Relational Database Example (noSQL / not just SQL)|Non-Relational Database Example (noSQL / not just SQL)]]
-		- [[#Non-Relational Database Example (noSQL / not just SQL)#Basically...|Basically...]]
-- [[#Database Queries.|Database Queries.]]
-- [[#Structured Query Language (SQL)|Structured Query Language (SQL)]]
-	- [[#Structured Query Language (SQL)#SQL as a hybrid Language|SQL as a hybrid Language]]
-- [[#Queries|Queries]]
-- [[#Creating tables|Creating tables]]
-	- [[#Creating tables#Data types allowed in tables|Data types allowed in tables]]
-- [[#Create and connect to a Database|Create and connect to a Database]]
-- [[#Create a table in your Database|Create a table in your Database]]
-			- [[#Basically...#Add a extra column on the fly? No worries:|Add a extra column on the fly? No worries:]]
-- [[#Insert Information In Your Database|Insert Information In Your Database]]
-- [[#Constraints|Constraints]]
-		- [[#Data types allowed in tables#NOT NULL|NOT NULL]]
-		- [[#Data types allowed in tables#UNIQUE|UNIQUE]]
-		- [[#Data types allowed in tables#DEFAULT|DEFAULT]]
-		- [[#Data types allowed in tables#AUTO_INCREMENT|AUTO_INCREMENT]]
-		- [[#Data types allowed in tables#DISTINCT|DISTINCT]]
-- [[#Comparing Operators.|Comparing Operators.]]
-- [[#Update & Delete data|Update & Delete data]]
-- [[#More complex queries|More complex queries]]
-- [[#IMPORTANT!|IMPORTANT!]]
-- [[#Union|Union]]
-- [[#Joins|Joins]]
-		- [[#Data types allowed in tables#Inner Join|Inner Join]]
-		- [[#Data types allowed in tables#Left Join|Left Join]]
-		- [[#Data types allowed in tables#Right Join|Right Join]]
-- [[#Nested Queries|Nested Queries]]
-- [[#On Delete|On Delete]]
-	- [[#On Delete#ON DELETE SET NULL|ON DELETE SET NULL]]
-	- [[#On Delete#ON DELETE CASCADE|ON DELETE CASCADE]]
-		- [[#ON DELETE CASCADE#Concluded...|Concluded...]]
-- [[#Triggers|Triggers]]
-- [[#Starter Query File|Starter Query File]]
-- [[#Company Example|Company Example]]
-	- [[#Company Example#Create Company Structure|Create Company Structure]]
-	- [[#Company Example#Populate Company Database|Populate Company Database]]
-	- [[#Company Example#Query Company Database|Query Company Database]]
-
+# Table of Contents
+- [What is a database?](#what-is-a-database)
+- [What can we do with databases?](#what-can-we-do-with-databases)
+- [How to create a database on a computer?](#how-to-create-a-database-on-a-computer)
+- [Two types of Databases](#two-types-of-databases)
+  - [Relational Databases (SQL)](#relational-databases-sql)
+  - [Non-Relational Databases (NoSQL)](#non-relational-databases-nosql)
+  - [Relational Databases Example](#relational-databases-example)
+    - [Basically...](#basically)
+  - [Non-Relational Database Example (noSQL / not just SQL)](#non-relational-database-example-nosql-not-just-sql)
+    - [Basically...](#basically)
+- [Database Queries](#database-queries)
+- [Structured Query Language (SQL)](#structured-query-language-sql)
+  - [SQL as a hybrid Language](#sql-as-a-hybrid-language)
+- [Queries](#queries)
+- [Creating tables](#creating-tables)
+  - [Data types allowed in tables](#data-types-allowed-in-tables)
+- [Create and connect to a Database](#create-and-connect-to-a-database)
+- [Create a table in your Database](#create-a-table-in-your-database)
+  - [Add a extra column on the fly? No worries:](#add-a-extra-column-on-the-fly-no-worries)
+- [Insert Information In Your Database](#insert-information-in-your-database)
+- [Constraints](#constraints)
+  - [NOT NULL](#not-null)
+  - [UNIQUE](#unique)
+  - [DEFAULT](#default)
+  - [AUTO_INCREMENT](#auto-increment)
+  - [DISTINCT](#distinct)
+- [Comparing Operators](#comparing-operators)
+- [Update & Delete data](#update-delete-data)
+- [More complex queries](#more-complex-queries)
+- [IMPORTANT!](#important)
+- [Union](#union)
+- [Joins](#joins)
+  - [Inner Join](#inner-join)
+  - [Left Join](#left-join)
+  - [Right Join](#right-join)
+- [Nested Queries](#nested-queries)
+- [On Delete](#on-delete)
+  - [ON DELETE SET NULL](#on-delete-set-null)
+  - [ON DELETE CASCADE](#on-delete-cascade)
+    - [Concluded...](#concluded)
+- [Triggers](#triggers)
+- [Starter Query File](#starter-query-file)
+- [Company Example](#company-example)
+  - [Create Company Structure](#create-company-structure)
+  - [Populate Company Database](#populate-company-database)
+  - [Query Company Database](#query-company-database)
+- [SQL Queries](#sql-queries)
+- [Company Example](#company-example)
+  - [Create Company Structure](#create-company-structure)
+  - [Populate Company Database](#populate-company-database)
+  - [Query Company Database](#query-company-database)
+- [Cheatsheet](#cheatsheet)
 
 
 # What is a database?
