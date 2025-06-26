@@ -1286,5 +1286,7 @@ DROP TRIGGER my_trigger3;
 ```
 
 # Cheatsheet
-![[Pasted image 20250625134925.png]]
-![[Pasted image 20250625134932.png]]![[Pasted image 20250625134936.png]]
+![Pasted image 20250625134925](https://github.com/user-attachments/assets/c24d884a-bda7-4f5c-9518-0860acf46258)
+![Pasted image 20250625134932](https://github.com/user-attachments/assets/0730b908-1eda-4df0-ac86-037131ffb620)
+![Pasted image 20250625134936](https://github.com/user-attachments/assets/e2bf5da1-6216-4648-8aa9-842637a6d96d)
+
