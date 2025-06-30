@@ -498,7 +498,10 @@ UPDATE booking
 SET paymentStatus = 'Still unpaid';
 ```
 
-
+DELETE a table by "Dropping" it.
+```SQL
+DROP TABLE booking
+```
 
 You can delete data by using this statement: ***DELETE***
 ```SQL
